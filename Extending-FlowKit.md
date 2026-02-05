@@ -1,0 +1,69 @@
+## 🔧 Creating Custom Providers
+
+FlowKit's provider system makes it easy to extend functionality. Providers are automatically discovered through the registry system.
+
+### Creating a Custom Action
+
+```gdscript
+extends FKAction
+
+func get_id() -> String:
+    return "my_custom_action"
+
+func get_name() -> String:
+    return "My Custom Action"
+
+func get_supported_types() -> Array:
+    return ["Node2D"]
+
+func get_inputs() -> Array:
+    return [
+        {"name": "amount", "type": "float"},
+        {"name": "message", "type": "String"}
+    ]
+
+func execute(node: Node, inputs: Dictionary) -> void:
+    var amount = inputs.get("amount", 0.0)
+    var message = inputs.get("message", "")
+    print(message, " - ", amount)
+````
+
+### Creating a Custom Condition
+
+```gdscript
+extends FKCondition
+
+func get_id() -> String:
+    return "my_custom_condition"
+
+func get_name() -> String:
+    return "My Custom Condition"
+
+func get_supported_types() -> Array:
+    return ["Node"]
+
+func get_inputs() -> Array:
+    return [{"name": "threshold", "type": "float"}]
+
+func check(node: Node, inputs: Dictionary) -> bool:
+    var threshold = inputs.get("threshold", 0.0)
+    return true
+```
+
+### Creating a Custom Event
+
+```gdscript
+extends FKEvent
+
+func get_id() -> String:
+    return "on_custom_event"
+
+func get_name() -> String:
+    return "On Custom Event"
+
+func get_supported_types() -> Array:
+    return ["Node"]
+
+func poll(node: Node) -> bool:
+    return false
+```
