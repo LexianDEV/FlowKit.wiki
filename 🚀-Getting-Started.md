@@ -1,5 +1,3 @@
-## 🚀 Getting Started
-
 ### Installation
 
 1. Download or clone this repository
