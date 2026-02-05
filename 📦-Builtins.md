@@ -1,4 +1,4 @@
-## 📦 Built-in Providers
+## 📦 Providers
 
 ### Events
 
