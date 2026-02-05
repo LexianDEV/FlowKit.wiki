@@ -1,1 +1,1 @@
-Welcome to the FlowKit wiki, the main hub of the system's official documentation! You can browse the Pages on the right to find what you're looking for. If you're new to FlowKit, we suggest taking a look at [[Getting Started]] first.<br/> Contributions to the wiki are welcome!
+Welcome to the FlowKit wiki, the main hub of the system's official documentation! You can browse the Pages on the right to find what you're looking for. If you're new to FlowKit, we suggest taking a look at [[🚀 Getting Started|🚀-Getting-Started]] first. <br/><br/>Contributions to the wiki are welcome!
