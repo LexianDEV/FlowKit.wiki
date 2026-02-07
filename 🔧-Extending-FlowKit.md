@@ -74,7 +74,7 @@ func poll(node: Node) -> bool:
     return false
 ```
 
-## Advanced providers
+## 📐 Advanced providers
 
 These are advanced providers that require more complex logic and have additional methods to implement.
 
