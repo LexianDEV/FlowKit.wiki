@@ -16,18 +16,18 @@ func get_id() -> String:
     return "my_custom_action"
 
 func get_name() -> String:
-    return "My Custom Action"
+    return "My Custom Action" # In other words, the display name. This is what shows up in the Actions list after you pick a Node to target.
 
 func get_supported_types() -> Array:
     return ["Node2D"]
 
 func get_inputs() -> Array:
     return [
-        {"name": "amount", "type": "float"},
-        {"name": "message", "type": "String"}
+        {"name": "amount", "type": "float", "description": Insert desc here"},
+        {"name": "message", "type": "String", "description": Insert desc here"}
     ]
 
-func execute(node: Node, inputs: Dictionary) -> void:
+func execute(targetNode: Node, inputs: Dictionary) -> void:
     var amount = inputs.get("amount", 0.0)
     var message = inputs.get("message", "")
     print(message, " - ", amount)
