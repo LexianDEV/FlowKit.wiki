@@ -2,8 +2,13 @@
 
 FlowKit's provider system makes it easy to extend functionality. Providers are automatically discovered through the registry system.
 
-### Creating a Custom Action
+### 🗂️ File Locations
+You need to make sure that your custom actions, conditions, and events are in the right places on disk. Otherwise, the registry system won't detect them.
+- Actions: addons/flowkit/actions
+- Conditions: addons/flowkit/conditions
+- Events: addons/flowkit/events
 
+### ⚙️ Creating a Custom Action
 ```gdscript
 extends FKAction
 
@@ -28,7 +33,7 @@ func execute(node: Node, inputs: Dictionary) -> void:
     print(message, " - ", amount)
 ````
 
-### Creating a Custom Condition
+### 🔀 Creating a Custom Condition
 
 ```gdscript
 extends FKCondition
@@ -50,7 +55,7 @@ func check(node: Node, inputs: Dictionary) -> bool:
     return true
 ```
 
-### Creating a Custom Event
+### ⚡ Creating a Custom Event
 
 ```gdscript
 extends FKEvent
@@ -67,3 +72,4 @@ func get_supported_types() -> Array:
 func poll(node: Node) -> bool:
     return false
 ```
+
