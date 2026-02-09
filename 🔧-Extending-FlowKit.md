@@ -61,17 +61,56 @@ func check(node: Node, inputs: Dictionary) -> bool:
 ```gdscript
 extends FKEvent
 
+func get_description() -> String:
+	return "Insert desc here"
+
 func get_id() -> String:
     return "on_custom_event"
 
 func get_name() -> String:
     return "On Custom Event"
 
+## Totally optional. Feel free to avoid overriding this func if you don't want your Event 
+## to take any inputs.
+func get_inputs() -> Array:
+    return [{"name": "eventInput", "type": "float"}]
+
 func get_supported_types() -> Array:
     return ["Node"]
 
+## This runs every frame. When it returns true, the Actions tied to this event run.
 func poll(node: Node) -> bool:
     return false
+
+## Would you rather execute the Action list in response to a signal without having to
+## check every frame? Override the func below to return true. That makes it so poll() is
+## skipped, and your code gets the option to execute the Action list manually.
+## As for how to do that execution...
+func is_signal_event() -> bool:
+	return false
+
+## First, you override the setup method below. In runtime, it gets called once the engine loads 
+## the Event Sheet containing this Event instance. Use this to connect to Godot signals on the 
+## target node. Using trigger_callback.call() fires this event's Actions immediately. Note that 
+## the default implementation does nothing.
+func setup(targetNode: Node, trigger_callback: Callable, instance_id: String = "") -> void:
+	# Insert signal-connection code here
+	exec_actions = trigger_callback ## <- You don't have to do this, but storing the 
+	# list-executor this way lets you access it outside the scope of this func.
+
+var exec_actions: Callable 
+
+func hypothetical_signal_response() -> void:
+	exec_actions.call() # Fires the Actions
+
+## Called when the engine unloads an event sheet (e.g. on scene change).
+## Use this to disconnect signals or clean up any state created in setup().
+## The default implementation does nothing.
+func teardown(targetNode: Node, instance_id: String = "") -> void:
+	# Insert signal-DISconnection code here
+	exec_actions = Callable() ## <- One way you can let go of the reference to the list-executor
+	pass
+
 ```
 
 ## 📐 Advanced providers
