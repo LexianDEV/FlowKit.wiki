@@ -1,0 +1,2 @@
+- It's possible to have an Else branch disconnected from an If branch
+  - Easy to fix manually: just put the Else branch where it was before (relative to the If branch)
