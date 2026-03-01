@@ -1,2 +1,3 @@
 - It's possible to have an Else branch disconnected from an If branch
   - Easy to fix manually: just put the Else branch where it was before (relative to the If branch)
+- When trying to move an If branch from one Event block to another, rather than move, it creates a copy of the original at the drop location
