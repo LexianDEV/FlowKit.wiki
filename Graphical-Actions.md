@@ -1,4 +1,4 @@
-Actions introduced in the 2.0 beta will have their names marked with an asterisk .
+Actions introduced in the 2.0 beta will have their names marked with an asterisk. This page is under construction.
 
 # Play
 Plays the current animation on an AnimatedSprite2D.
