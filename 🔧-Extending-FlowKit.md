@@ -3,11 +3,16 @@
 FlowKit's provider system makes it easy to extend functionality. Providers are automatically discovered through the registry system.
 
 ### 🗂️ File Locations
-You need to make sure that your custom actions, conditions, and events are in the right places on disk. Otherwise, the registry system won't detect them.
-- Actions: addons/flowkit/actions
-- Conditions: addons/flowkit/conditions
-- Events: addons/flowkit/events
-- Behaviors: addons/flowkit/behaviors
+You need to make sure that your custom actions, conditions, and events are in the right places on disk. In older versions, you had to place them in specific subfolders. As of September 14, 2026, you can instead use the Settings Window to tell FlowKit where it should scan for them. After opening said window, you should see something like this:
+
+<img width="802" height="527" alt="image" src="https://github.com/user-attachments/assets/af9f74d4-2696-464e-b785-186042ad017d" />
+
+(If you're not working in FlowKit's repo, best click the Browse button to navigate to wherever your custom providers are.) <br>
+After selecting the folder...
+
+<img width="802" height="527" alt="image" src="https://github.com/user-attachments/assets/b8cff29e-2073-412c-87cb-b4eb8441961f" />
+
+Click Save Settings and then reload your project. The registry should now recognize your providers.
 
 ### ⚙️ Creating a Custom Action
 ```gdscript
